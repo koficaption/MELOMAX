@@ -46,7 +46,7 @@ export default function RegisterPage() {
 
       if (data.session) {
         await supabase
-          .from("users")
+          .from("mm_profiles")
           .update({
             full_name: parsed.data.fullName,
             phone: parsed.data.phone,

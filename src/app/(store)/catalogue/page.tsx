@@ -38,11 +38,11 @@ export default function CataloguePage() {
     const supabase = createClient();
     Promise.all([
       supabase
-        .from("tyres")
-        .select("*, category:categories(*)")
+        .from("mm_tyres")
+        .select("*, category:mm_categories(*)")
         .order("created_at", { ascending: false }),
-      supabase.from("categories").select("*").order("name"),
-      supabase.from("settings").select("*").eq("id", 1).maybeSingle(),
+      supabase.from("mm_categories").select("*").order("name"),
+      supabase.from("mm_settings").select("*").eq("id", 1).maybeSingle(),
     ])
       .then(([tyreRes, catRes, settingsRes]) => {
         if (tyreRes.error) throw tyreRes.error;

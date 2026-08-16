@@ -19,7 +19,7 @@ const supabase = createClient(url, serviceKey, {
 });
 
 const { data: users, error: listError } = await supabase
-  .from("users")
+  .from("mm_profiles")
   .select("id, email, role")
   .ilike("email", email)
   .limit(1);
@@ -36,7 +36,7 @@ if (!user) {
 }
 
 const { error: updateError } = await supabase
-  .from("users")
+  .from("mm_profiles")
   .update({ role: "admin", status: "active" })
   .eq("id", user.id);
 

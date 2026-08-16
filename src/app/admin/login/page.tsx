@@ -40,7 +40,7 @@ function AdminLoginForm() {
         data: { user },
       } = await supabase.auth.getUser();
       const { data: profile } = await supabase
-        .from("users")
+        .from("mm_profiles")
         .select("role, status")
         .eq("id", user?.id ?? "")
         .maybeSingle();

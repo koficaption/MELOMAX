@@ -56,7 +56,7 @@ export async function updateSession(request: NextRequest) {
 
   if (user) {
     const { data: profile } = await supabase
-      .from("users")
+      .from("mm_profiles")
       .select("role, status")
       .eq("id", user.id)
       .maybeSingle();

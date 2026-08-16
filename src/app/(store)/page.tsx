@@ -11,11 +11,11 @@ export default async function HomePage() {
         const supabase = await createClient();
         const [{ data: tyres }, { data: settings }] = await Promise.all([
           supabase
-            .from("tyres")
-            .select("*, category:categories(*)")
+            .from("mm_tyres")
+            .select("*, category:mm_categories(*)")
             .order("created_at", { ascending: false })
             .limit(3),
-          supabase.from("settings").select("*").eq("id", 1).maybeSingle(),
+          supabase.from("mm_settings").select("*").eq("id", 1).maybeSingle(),
         ]);
         return { tyres: tyres ?? [], currency: settings?.currency ?? "GHS" };
       })()

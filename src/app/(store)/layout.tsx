@@ -23,7 +23,7 @@ export default async function StoreLayout({
   const supabase = await createClient();
   const profile = await getCurrentProfile();
   const { data: settings } = await supabase
-    .from("settings")
+    .from("mm_settings")
     .select("*")
     .eq("id", 1)
     .maybeSingle();

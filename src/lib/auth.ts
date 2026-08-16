@@ -15,7 +15,7 @@ export async function getCurrentProfile(): Promise<Profile | null> {
   if (!user) return null;
 
   const { data } = await supabase
-    .from("users")
+    .from("mm_profiles")
     .select("*")
     .eq("id", user.id)
     .maybeSingle();

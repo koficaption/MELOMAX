@@ -30,11 +30,11 @@ export default function TyreDetailsPage() {
     const supabase = createClient();
     Promise.all([
       supabase
-        .from("tyres")
-        .select("*, category:categories(*)")
+        .from("mm_tyres")
+        .select("*, category:mm_categories(*)")
         .eq("id", Number(params.id))
         .maybeSingle(),
-      supabase.from("settings").select("*").eq("id", 1).maybeSingle(),
+      supabase.from("mm_settings").select("*").eq("id", 1).maybeSingle(),
     ])
       .then(([tyreRes, settingsRes]) => {
         if (tyreRes.error) throw tyreRes.error;

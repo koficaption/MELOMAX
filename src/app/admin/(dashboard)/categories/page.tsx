@@ -28,7 +28,7 @@ export default function AdminCategoriesPage() {
   async function load() {
     const supabase = createClient();
     const { data, error: loadError } = await supabase
-      .from("categories")
+      .from("mm_categories")
       .select("*")
       .order("name");
     if (loadError) throw loadError;
@@ -57,14 +57,14 @@ export default function AdminCategoriesPage() {
       const supabase = createClient();
       if (editor?.id) {
         const { error: updateError } = await supabase
-          .from("categories")
+          .from("mm_categories")
           .update(parsed.data)
           .eq("id", editor.id);
         if (updateError) throw updateError;
         toast.success("Category updated.");
       } else {
         const { error: insertError } = await supabase
-          .from("categories")
+          .from("mm_categories")
           .insert(parsed.data);
         if (insertError) throw insertError;
         toast.success("Category added.");
@@ -84,7 +84,7 @@ export default function AdminCategoriesPage() {
     try {
       const supabase = createClient();
       const { error: deleteError } = await supabase
-        .from("categories")
+        .from("mm_categories")
         .delete()
         .eq("id", deleting.id);
       if (deleteError) throw deleteError;

@@ -36,7 +36,7 @@ export default function AccountPage() {
         return;
       }
       const { data: row, error } = await supabase
-        .from("users")
+        .from("mm_profiles")
         .select("*")
         .eq("id", data.user.id)
         .maybeSingle();
@@ -60,7 +60,7 @@ export default function AccountPage() {
     try {
       const supabase = createClient();
       const { error } = await supabase
-        .from("users")
+        .from("mm_profiles")
         .update({ full_name: parsed.data.full_name, phone: parsed.data.phone })
         .eq("id", profile.id);
       if (error) throw error;

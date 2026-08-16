@@ -39,10 +39,10 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     const supabase = createClient();
     Promise.all([
-      supabase.from("tyres").select("*"),
-      supabase.from("categories").select("id", { count: "exact", head: true }),
-      supabase.from("users").select("id", { count: "exact", head: true }),
-      supabase.from("settings").select("*").eq("id", 1).maybeSingle(),
+      supabase.from("mm_tyres").select("*"),
+      supabase.from("mm_categories").select("id", { count: "exact", head: true }),
+      supabase.from("mm_profiles").select("id", { count: "exact", head: true }),
+      supabase.from("mm_settings").select("*").eq("id", 1).maybeSingle(),
     ])
       .then(([tyreRes, catRes, userRes, settingsRes]) => {
         if (tyreRes.error) throw tyreRes.error;

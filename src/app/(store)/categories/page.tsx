@@ -23,8 +23,8 @@ export default function CategoriesPage() {
     }
     const supabase = createClient();
     Promise.all([
-      supabase.from("categories").select("*").order("name"),
-      supabase.from("tyres").select("category_id"),
+      supabase.from("mm_categories").select("*").order("name"),
+      supabase.from("mm_tyres").select("category_id"),
     ])
       .then(([catRes, tyreRes]) => {
         if (catRes.error) throw catRes.error;

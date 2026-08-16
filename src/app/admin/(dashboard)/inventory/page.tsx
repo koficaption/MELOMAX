@@ -41,7 +41,7 @@ export default function AdminInventoryPage() {
     try {
       const supabase = createClient();
       const { error: updateError } = await supabase
-        .from("tyres")
+        .from("mm_tyres")
         .update({ stock_quantity: quantity })
         .eq("id", tyre.id);
       if (updateError) throw updateError;

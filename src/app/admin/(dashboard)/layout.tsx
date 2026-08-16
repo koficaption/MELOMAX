@@ -17,7 +17,7 @@ export default async function AdminLayout({
   const profile = await requireAdmin();
   const supabase = await createClient();
   const { data: settings } = await supabase
-    .from("settings")
+    .from("mm_settings")
     .select("*")
     .eq("id", 1)
     .maybeSingle();

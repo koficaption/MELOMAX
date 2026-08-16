@@ -49,15 +49,15 @@ SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 
 In the Supabase dashboard open **SQL Editor** and run the contents of:
 
-`supabase/migrations/20260816170314_init_melomax_schema.sql`
+`supabase/migrations/20260816174920_melomax_isolated_tables.sql`
 
-That script creates:
+That script creates isolated MeloMax tables so they do not collide with any other application already in the same project:
 
-- `public.users` (profile rows; passwords are hashed by Supabase Auth, never stored here)
-- `public.categories`
-- `public.tyres`
-- `public.settings` (default company name **MeloMax Ventures**, currency **GHS**, low-stock threshold **5**)
-- `public.activity_logs`
+- `public.mm_profiles` (profile rows; passwords are hashed by Supabase Auth, never stored here)
+- `public.mm_categories`
+- `public.mm_tyres`
+- `public.mm_settings` (default company name **MeloMax Ventures**, currency **GHS**, low-stock threshold **5**)
+- `public.mm_activity_logs`
 - Row Level Security policies
 - Storage buckets `tyre-images` and `company-assets`
 - Example categories and **sample** tyres for interface testing
@@ -67,6 +67,8 @@ If you use the Supabase CLI against a linked project:
 ```bash
 npx supabase db push
 ```
+
+If this Supabase project already contains another application, MeloMax uses isolated `mm_*` tables and does not overwrite existing `users`, `orders`, or `settings` rows.
 
 ## 4. Create the first administrator
 
@@ -115,7 +117,7 @@ Administrators should use the dashboard, not source code:
 4. Remove demo stock with **SQL Editor**:
 
 ```sql
-delete from public.tyres where is_sample = true;
+delete from public.mm_tyres where is_sample = true;
 ```
 
 (`supabase/sql/remove_sample_data.sql`)

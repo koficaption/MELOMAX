@@ -93,13 +93,13 @@ export default function AdminTyresPage() {
       };
       if (editor && editor !== "create") {
         const { error: updateError } = await supabase
-          .from("tyres")
+          .from("mm_tyres")
           .update(payload)
           .eq("id", editor.id);
         if (updateError) throw updateError;
         toast.success("Tyre updated.");
       } else {
-        const { error: insertError } = await supabase.from("tyres").insert(payload);
+        const { error: insertError } = await supabase.from("mm_tyres").insert(payload);
         if (insertError) throw insertError;
         toast.success("Tyre added.");
       }
@@ -118,7 +118,7 @@ export default function AdminTyresPage() {
     try {
       const supabase = createClient();
       const { error: deleteError } = await supabase
-        .from("tyres")
+        .from("mm_tyres")
         .delete()
         .eq("id", deleting.id);
       if (deleteError) throw deleteError;
@@ -167,7 +167,7 @@ export default function AdminTyresPage() {
           is_sample: false,
         };
       });
-      const { error: insertError } = await supabase.from("tyres").insert(payload);
+      const { error: insertError } = await supabase.from("mm_tyres").insert(payload);
       if (insertError) throw insertError;
       toast.success(`Imported ${payload.length} tyre(s).`);
       await reload();

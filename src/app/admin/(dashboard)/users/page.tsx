@@ -28,7 +28,7 @@ export default function AdminUsersPage() {
   async function load() {
     const supabase = createClient();
     const { data, error: loadError } = await supabase
-      .from("users")
+      .from("mm_profiles")
       .select("id, full_name, email, phone, role, status, created_at, updated_at")
       .order("created_at", { ascending: false });
     if (loadError) throw loadError;
@@ -60,7 +60,7 @@ export default function AdminUsersPage() {
       const supabase = createClient();
       const nextStatus = user.status === "active" ? "disabled" : "active";
       const { error: updateError } = await supabase
-        .from("users")
+        .from("mm_profiles")
         .update({ status: nextStatus })
         .eq("id", user.id);
       if (updateError) throw updateError;

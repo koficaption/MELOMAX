@@ -22,7 +22,7 @@ export default function AdminSettingsPage() {
     const supabase = createClient();
     void (async () => {
       const { data, error } = await supabase
-        .from("settings")
+        .from("mm_settings")
         .select("*")
         .eq("id", 1)
         .maybeSingle();
@@ -65,7 +65,7 @@ export default function AdminSettingsPage() {
     try {
       const supabase = createClient();
       const { error } = await supabase
-        .from("settings")
+        .from("mm_settings")
         .update({
           company_name: parsed.data.company_name,
           company_logo_url: parsed.data.company_logo_url || null,

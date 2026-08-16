@@ -20,8 +20,8 @@ export default function AdminActivityPage() {
     void (async () => {
       try {
         const { data, error: loadError } = await supabase
-          .from("activity_logs")
-          .select("*, actor:users!actor_id(full_name, email)")
+          .from("mm_activity_logs")
+          .select("*, actor:mm_profiles!actor_id(full_name, email)")
           .order("created_at", { ascending: false })
           .limit(200);
         if (loadError) throw loadError;
