@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#111827"/>
+  <circle cx="320" cy="240" r="148" fill="none" stroke="#c4a35a" stroke-width="32"/>
+  <circle cx="320" cy="240" r="54" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+  <text x="320" y="430" text-anchor="middle" fill="#c4a35a" font-family="Georgia, serif" font-size="22">SAMPLE · BUS</text>
+</svg>

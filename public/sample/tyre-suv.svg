@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#1c1917"/>
+  <circle cx="320" cy="240" r="156" fill="none" stroke="#c4a35a" stroke-width="40"/>
+  <circle cx="320" cy="240" r="52" fill="none" stroke="#f3efe6" stroke-width="12"/>
+  <text x="320" y="430" text-anchor="middle" fill="#c4a35a" font-family="Georgia, serif" font-size="22">SAMPLE · SUV</text>
+</svg>

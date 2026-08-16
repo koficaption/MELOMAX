@@ -1,0 +1,3 @@
+-- Optional seed file used by `supabase db reset`.
+-- Sample categories and tyres are created in the main migration and marked is_sample = true.
+-- Replace them from Admin → Tyres or by importing CSV. Do not treat them as live stock.

@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --mm-navy: #0b1f33;
+  --mm-navy-2: #16324d;
+  --mm-gold: #c4a35a;
+  --mm-gold-dark: #a6853f;
+  --mm-paper: #f3efe6;
+  --mm-ink: #1a2332;
+  --background: var(--mm-paper);
+  --foreground: var(--mm-ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--mm-paper);
+  color: var(--mm-ink);
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--mm-gold) 40%, white);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  margin: 0;
+}
