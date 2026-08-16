@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
+import { PasswordInput } from "@/components/ui/password-input";
 import { toUserMessage } from "@/lib/errors";
 import { createClient } from "@/lib/supabase/client";
 import { loginSchema } from "@/lib/validations";
@@ -87,8 +88,7 @@ function LoginForm() {
           />
         </Field>
         <Field label="Password">
-          <Input
-            type="password"
+          <PasswordInput
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}

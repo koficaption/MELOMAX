@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
+import { PasswordInput } from "@/components/ui/password-input";
 import { toUserMessage } from "@/lib/errors";
 import { createClient } from "@/lib/supabase/client";
 import { registerSchema } from "@/lib/validations";
@@ -97,16 +98,16 @@ export default function RegisterPage() {
           />
         </Field>
         <Field label="Password">
-          <Input
-            type="password"
+          <PasswordInput
+            autoComplete="new-password"
             value={values.password}
             onChange={(e) => setValues({ ...values, password: e.target.value })}
             required
           />
         </Field>
         <Field label="Confirm password">
-          <Input
-            type="password"
+          <PasswordInput
+            autoComplete="new-password"
             value={values.confirmPassword}
             onChange={(e) =>
               setValues({ ...values, confirmPassword: e.target.value })
